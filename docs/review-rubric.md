@@ -8,7 +8,7 @@ code-review skill, implementing the "Review Contract" phase described in `initia
 
 ## Changelog
 
-- `1.0.0` — Initial rubric: checklist IDs `G1`-`G10`, `S1`-`S4`, `D1`-`D6`, `T1`-`T5`, `C1`-`C6`;
+- `1.0.0` — Initial rubric: checklist IDs `G1`-`G10`, `S1`-`S5`, `D1`-`D6`, `T1`-`T5`, `C1`-`C6`;
   outcome values; configurable scoring thresholds; guardrails; rationalization table.
 
 ## 1. Purpose
@@ -42,7 +42,7 @@ range (e.g. the next General item is `G11`) rather than inserting and shifting e
 | `G9` | Can any of the code be replaced with library functions? |
 | `G10` | Can any logging or debugging code be removed? |
 
-### Security (`S1`–`S4`)
+### Security (`S1`–`S5`)
 
 | ID | Check |
 | --- | --- |
@@ -50,6 +50,7 @@ range (e.g. the next General item is `G11`) rather than inserting and shifting e
 | `S2` | Where third-party utilities are used, are returned errors being caught? |
 | `S3` | Are output values checked and encoded? |
 | `S4` | Are invalid parameter values handled? |
+| `S5` | Consider OWASP 10 Top lists |
 
 ### Documentation (`D1`–`D6`)
 
