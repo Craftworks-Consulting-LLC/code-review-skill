@@ -221,6 +221,11 @@ review only the requested scope; evidence required for every Fail; never modify/
 run verification commands without auto-fix flags; never silently install deps/change config/deploy;
 distinguish pre-existing failures from change-introduced ones.
 
+Additionally, per [docs/security.md](security.md): never commit or reproduce secrets/API
+keys/credentials discovered during a review, including in report output or examples — redact the
+value and cite only the file/line location, and flag hardcoded secrets as a `high`-severity finding
+(`S1`/`S6`).
+
 ## 11. Rationalizations to Resist
 
 Unchanged from v1 — see [review-rubric.md §8](review-rubric.md#8-rationalizations-to-resist).
