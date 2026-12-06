@@ -4,7 +4,8 @@ A reusable skill for reviewing code changes and returning structured findings.
 
 ## Status
 
-Early scaffold. The skill contract and examples are intentionally lightweight and will be refined iteratively.
+Shipped as an installable skill (`.github/skills/code-review/`) with a full rubric and
+checklist-ID-referenced findings. Ongoing work (examples, CI coverage) is still in progress.
 
 ## Code Review Skill (Project Overview)
 
@@ -30,7 +31,7 @@ The loadable, installable skill lives at
 
 ## Quick Start
 
-1. Read `SKILL.md`.
+1. Read [.github/skills/code-review/SKILL.md](.github/skills/code-review/SKILL.md).
 2. Run through `examples/sample-input.md` and compare with `examples/sample-output.md`.
 3. Propose refinements via issues or pull requests.
 
