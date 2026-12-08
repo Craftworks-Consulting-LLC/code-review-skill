@@ -184,7 +184,7 @@ fallback — stop at the first condition that matches:
 
 ## 8. Use Cases / Invocation Patterns
 
-```
+```text
 /code-review my branch against main
 /code-review PR 123
 /code-review my branch
@@ -199,7 +199,7 @@ fallback — stop at the first condition that matches:
 
 Every `Fail` (and every `Unverified`) must cite evidence in this shape:
 
-```
+```text
 <file path>#L<start>-L<end>: <one-sentence description of what's there>
 ```
 
@@ -248,6 +248,7 @@ value and cite only the file/line location, and flag hardcoded secrets as a `hig
 ## 13. Orchestration Note (Open Design Question)
 
 This rubric is written to support either:
+
 - **A single skill with internal per-area passes** (General/Security/Docs/Testing/Concepts), each
   filtering its checklist subset by Applicability before scoring, then merging into one report; or
 - **An orchestrator plus specialized sub-skills** (e.g. a standalone security-only skill reusing
