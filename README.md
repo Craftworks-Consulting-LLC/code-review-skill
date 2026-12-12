@@ -35,6 +35,35 @@ The loadable, installable skill lives at
 2. Run through `examples/sample-input.md` and compare with `examples/sample-output.md`.
 3. Propose refinements via issues or pull requests.
 
+## Installation (GitHub-First)
+
+The deployable unit is the `.github/skills/code-review/` folder (`SKILL.md` plus
+`references/`). Everything else in this repo (`docs/`, `notes/`, `examples/`) is this project's
+own development and reference material and is not meant to be copied into a consuming repo.
+
+Always pin to a released tag (e.g. `v1.0.0`), not `main` — the rubric has its own versioned
+changelog and a future release could change checklist IDs or scoring behavior.
+
+**Option A — git submodule**
+
+```sh
+git submodule add --branch v1.0.0 https://github.com/Craftworks-Consulting-LLC/code-review-skill.git vendor/code-review-skill
+cp -r vendor/code-review-skill/.github/skills/code-review .github/skills/code-review
+```
+
+**Option B — direct copy**
+
+```sh
+git clone --branch v1.0.0 --depth 1 https://github.com/Craftworks-Consulting-LLC/code-review-skill.git /tmp/code-review-skill
+cp -r /tmp/code-review-skill/.github/skills/code-review .github/skills/code-review
+```
+
+After copying, agent tooling (VS Code, Claude, etc.) that discovers skills under
+`.github/skills/` will load `code-review/SKILL.md` automatically.
+
+Registry publication (e.g. an emerging Claude/agents skills directory) is a possible future,
+optional step — not required for this install path.
+
 ## License
 
 MIT
