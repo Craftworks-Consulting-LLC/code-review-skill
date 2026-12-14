@@ -2,6 +2,15 @@
 
 A reusable skill for reviewing code changes and returning structured findings.
 
+## Table of Contents
+
+- [Status](#status)
+- [Code Review Skill (Project Overview)](#code-review-skill-project-overview)
+- [Repository Structure](#repository-structure)
+- [Quick Start](#quick-start)
+- [Installation (GitHub-First)](#installation-github-first)
+- [License](#license)
+
 ## Status
 
 Shipped as an installable skill (`.github/skills/code-review/`) with a full rubric and
@@ -44,14 +53,14 @@ own development and reference material and is not meant to be copied into a cons
 Always pin to a released tag (e.g. `v1.0.0`), not `main` — the rubric has its own versioned
 changelog and a future release could change checklist IDs or scoring behavior.
 
-**Option A — git submodule**
+### Option A — git submodule
 
 ```sh
 git submodule add --branch v1.0.0 https://github.com/Craftworks-Consulting-LLC/code-review-skill.git vendor/code-review-skill
 cp -r vendor/code-review-skill/.github/skills/code-review .github/skills/code-review
 ```
 
-**Option B — direct copy**
+### Option B — direct copy
 
 ```sh
 git clone --branch v1.0.0 --depth 1 https://github.com/Craftworks-Consulting-LLC/code-review-skill.git /tmp/code-review-skill
