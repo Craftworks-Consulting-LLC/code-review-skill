@@ -14,7 +14,7 @@ jobs:
       - name: Validate markdown files exist
         run: |
           test -f README.md
-          test -f SKILL.md
+          test -f .github/skills/code-review/SKILL.md
           test -f CONTRIBUTING.md
           test -f CODE_OF_CONDUCT.md
           test -f LICENSE
