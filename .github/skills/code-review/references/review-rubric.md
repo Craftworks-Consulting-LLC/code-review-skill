@@ -161,10 +161,18 @@ $$\text{score} = \frac{\text{items Passed}}{\text{applicable items (excludes N/A
 Overall outcome uses the average of all **included** categories' scores (core + any conditional
 category with applicable items):
 
-- `LGTM` — no `Fail` of any severity
-- `Approve` — ≥80% average and no `high`-severity `Fail` (defaults)
-- `Needs Review` — 60–79% average, or any single `high`-severity `Fail` even if average is higher
-- `Fail` — ≤59% average, or more than one unresolved `high`-severity `Fail`
+Evaluate in this exact order and stop at the first matching rule — later rules are only reached if
+all earlier ones fail to match:
+
+1. `Fail` — average `< 60%`, or more than one unresolved `high`-severity `Fail`
+2. `Needs Review` — average `< 80%`, or any single unresolved `high`-severity `Fail`
+3. `LGTM` — average `== 100%` (every applicable item across included categories is `Pass`) — no
+   `Fail` and no `Unverified`
+4. `Approve` — average `>= 80%` (covers all remaining cases, i.e. `80% <= average < 100%` with no
+   `high`-severity `Fail`)
+
+All comparisons use the exact (possibly fractional) average, not a rounded value — e.g. `79.9%`
+does not round up to `80%`.
 
 **Configurable thresholds:** the 80/60% cutoffs are defaults. Override by placing a
 `.code-review.json` (or equivalent config recognized by the skill) at the repo root with an
@@ -178,8 +186,13 @@ fallback — stop at the first condition that matches:
 
 1. Staged changes exist → review staged changes.
 2. No staged changes, but uncommitted working-tree changes exist → review uncommitted changes.
-3. No uncommitted changes, current branch differs from its upstream/default base branch → review
-   current branch vs. that base branch.
+3. No uncommitted changes, current branch differs from its base → review current branch vs. that
+   base. Resolve "base" as: the associated PR's target/base branch if one exists for the current
+   branch; otherwise the repository's default branch (e.g. `main`/`master` as configured on the
+   remote, not the branch's tracked upstream, since a pushed feature branch's upstream is typically
+   itself — e.g. `origin/<feature>` — which would show zero diff). Compute the diff from the merge
+   base (`git merge-base`) of the current branch and that base branch, not a direct two-branch diff,
+   so only commits unique to the current branch are reviewed.
 4. None of the above → report that there is nothing to review; do not fall back to a full-repo audit.
 
 ## 8. Use Cases / Invocation Patterns
