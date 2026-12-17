@@ -56,7 +56,11 @@ changelog and a future release could change checklist IDs or scoring behavior.
 ### Option A — git submodule
 
 ```sh
-git submodule add --branch v1.0.0 https://github.com/Craftworks-Consulting-LLC/code-review-skill.git vendor/code-review-skill
+git submodule add https://github.com/Craftworks-Consulting-LLC/code-review-skill.git vendor/code-review-skill
+git -C vendor/code-review-skill fetch --tags
+git -C vendor/code-review-skill checkout v1.0.0
+git add vendor/code-review-skill
+mkdir -p .github/skills
 cp -r vendor/code-review-skill/.github/skills/code-review .github/skills/code-review
 ```
 
@@ -64,6 +68,7 @@ cp -r vendor/code-review-skill/.github/skills/code-review .github/skills/code-re
 
 ```sh
 git clone --branch v1.0.0 --depth 1 https://github.com/Craftworks-Consulting-LLC/code-review-skill.git /tmp/code-review-skill
+mkdir -p .github/skills
 cp -r /tmp/code-review-skill/.github/skills/code-review .github/skills/code-review
 ```
 
