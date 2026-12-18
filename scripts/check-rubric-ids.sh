@@ -12,7 +12,11 @@ if [[ ! -f "$RUBRIC_FILE" ]]; then
 fi
 
 # Rubric IDs look like G1, S3, D6, T2, C4 (area letter + number), defined as table rows: "| \`G1\` |"
-mapfile -t rubric_ids < <(grep -oE '\| `[A-Z][0-9]+` \|' "$RUBRIC_FILE" | grep -oE '[A-Z][0-9]+' | sort -u)
+if ! rubric_matches=$(grep -oE '\| `[A-Z][0-9]+` \|' "$RUBRIC_FILE"); then
+  echo "error: no checklist IDs found in $RUBRIC_FILE - check the extraction pattern" >&2
+  exit 1
+fi
+mapfile -t rubric_ids < <(printf '%s\n' "$rubric_matches" | grep -oE '[A-Z][0-9]+' | sort -u)
 
 if [[ ${#rubric_ids[@]} -eq 0 ]]; then
   echo "error: no checklist IDs found in $RUBRIC_FILE - check the extraction pattern" >&2
@@ -20,7 +24,29 @@ if [[ ${#rubric_ids[@]} -eq 0 ]]; then
 fi
 
 # IDs cited in examples look like `S3`, `T2`, etc. (backtick-wrapped, in findings tables)
-mapfile -t cited_ids < <(grep -ohE '`[A-Z][0-9]+`' $EXAMPLES_GLOB | grep -oE '[A-Z][0-9]+' | sort -u)
+shopt -s nullglob
+example_files=($EXAMPLES_GLOB)
+shopt -u nullglob
+if [[ ${#example_files[@]} -eq 0 ]]; then
+  echo "error: no example files found matching $EXAMPLES_GLOB" >&2
+  exit 1
+fi
+
+cited_ids=()
+for f in "${example_files[@]}"; do
+  if ! ids_from_file=$(grep -ohE '`[A-Z][0-9]+`' "$f" | grep -oE '[A-Z][0-9]+' | sort -u); then
+    if [[ ! -r "$f" ]]; then
+      echo "error: cannot read $f" >&2
+      exit 1
+    fi
+    # grep exit 1 just means no matches in this file; continue
+    continue
+  fi
+  while IFS= read -r id; do
+    [[ -n "$id" ]] && cited_ids+=("$id")
+  done <<< "$ids_from_file"
+done
+mapfile -t cited_ids < <(printf '%s\n' "${cited_ids[@]}" | sort -u)
 
 missing=()
 for id in "${cited_ids[@]}"; do
