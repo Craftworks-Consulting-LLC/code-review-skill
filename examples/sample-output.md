@@ -41,9 +41,11 @@ both of which are in scope per the rubric's Security checklist.
 
 ## Overall Outcome
 
-**Needs Review** — average across included categories (General, Security, Testing) is 58%, and one
-`high`-severity Fail (`S3`) is present. Thresholds used: defaults (Approve ≥80%, Needs Review
-60-79%, Fail ≤59%); the single `high` Fail forces Needs Review regardless of average per rubric §6.
+**Fail** — average across included categories (General, Security, Testing) is 58.33%, which is
+below 60% (rubric §6 rule 1: `Fail` — average `< 60%`, or more than one unresolved `high`-severity
+`Fail`). This rule is evaluated first and matches regardless of the single `high`-severity Fail
+(`S3`); it is not overridden by `Needs Review`. Thresholds used: defaults (Fail `< 60%`, Needs
+Review `< 80%`, LGTM `== 100%`, Approve `>= 80%`).
 
 ## Verification Summary
 
@@ -96,7 +98,8 @@ No findings. All applicable checklist items Passed.
 
 ### Overall Outcome
 
-**LGTM** — no Fail of any severity.
+**LGTM** — average across included categories (General, Security, Testing) is 100%; every
+applicable item Passed (rubric §6 rule 3).
 
 ### Verification Summary
 
