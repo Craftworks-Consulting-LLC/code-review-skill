@@ -46,7 +46,9 @@ for f in "${example_files[@]}"; do
     [[ -n "$id" ]] && cited_ids+=("$id")
   done <<< "$ids_from_file"
 done
-mapfile -t cited_ids < <(printf '%s\n' "${cited_ids[@]}" | sort -u)
+if [[ ${#cited_ids[@]} -gt 0 ]]; then
+  mapfile -t cited_ids < <(printf '%s\n' "${cited_ids[@]}" | sort -u)
+fi
 
 missing=()
 for id in "${cited_ids[@]}"; do
